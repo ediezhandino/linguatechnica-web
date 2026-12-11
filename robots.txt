@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /notas
+Sitemap: https://www.linguatechnica.es/sitemap.xml
