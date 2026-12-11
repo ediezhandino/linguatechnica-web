@@ -100,7 +100,7 @@ mark{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 60%/100% 70
 
 /* Footer */
 .foot{border-top:2px solid var(--ink);padding:22px 0;font:500 15px/1.4 var(--sans)}
-.footgrid{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px 24px}
+.footgrid{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px 24px}
 .foot p{margin:0}
 
 @media (max-width:860px){
