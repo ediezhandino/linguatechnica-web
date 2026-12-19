@@ -1,0 +1,564 @@
+openapi: 3.0.3
+info:
+  title: Tokenised Bond Settlement API
+  version: 1.0.0
+  description: |
+    **Illustrative writing sample by Ernesto Diezhandino (Lingua Technica).**
+    This specification was written to show how the settlement part of a tokenised
+    bond platform can be documented. It does not describe any client's system.
+
+    ## What this API does
+
+    The API settles a trade between a seller of bond tokens and a buyer who pays
+    with cash tokens. Both legs settle in a single atomic operation: either the
+    bond tokens and the cash tokens both move, or neither does. This is
+    delivery versus payment (DvP).
+
+    ## Settlement asset
+
+    Each instruction states which asset settles the cash leg, in
+    `settlementAsset`:
+
+    - `TOKENISED_COMMERCIAL_BANK_MONEY`: cash tokens backed by funds blocked in a
+      custody account. The buyer carries the credit risk of the custodian.
+    - `CENTRAL_BANK_MONEY`: the cash leg settles in central bank money through a
+      link between the ledger and the central bank's settlement system. The
+      platform locks the bond tokens, the cash leg settles in the central bank
+      system, and the confirmation releases the bond tokens to the buyer. The
+      cash leg is final once the central bank system confirms it.
+
+    The lifecycle and the error handling are the same for both assets. Only the
+    way the cash leg is locked and confirmed changes.
+
+    ## Settlement lifecycle
+
+    1. The dealer creates a settlement instruction (`POST /settlements`). Its
+       status is `PENDING_AFFIRMATION`.
+    2. Buyer and seller affirm the instruction
+       (`POST /settlements/{settlementId}/affirmations`). When both have affirmed,
+       the status changes to `READY`.
+    3. The platform locks the bond tokens in the seller's wallet and reserves the
+       cash leg: cash tokens in the buyer's wallet, or a payment order in the
+       central bank system. Status: `LOCKED`.
+    4. The platform completes both legs. Status: `SETTLED`, with the ledger
+       transaction reference in `ledgerTxRef` and, for central bank money, the
+       payment reference in `cashLegRef`.
+    5. If either leg cannot be locked before `settlementDeadline`, both locks are
+       released. Status: `FAILED`, with a reason in `failureReason`.
+
+    An instruction can be cancelled (`POST /settlements/{settlementId}/cancellation`)
+    only while its status is `PENDING_AFFIRMATION` or `READY`.
+
+    ## Who calls this API
+
+    | Role | Can do |
+    | --- | --- |
+    | Dealer | Create and cancel settlement instructions |
+    | Participant (buyer or seller) | Affirm instructions and query their own settlements |
+    | Custodian | Query all settlements and wallet balances |
+
+    ## Amounts
+
+    Bond amounts are expressed in nominal units of the bond. Cash amounts are
+    expressed in minor units of the currency (for example, cents), as integers,
+    to avoid rounding errors.
+  contact:
+    name: Ernesto Diezhandino
+    url: https://www.linguatechnica.es
+servers:
+  - url: https://api.example.com/v1
+    description: Example server (illustrative)
+security:
+  - oauth2: []
+tags:
+  - name: Settlements
+    description: Create, affirm, cancel and track DvP settlement instructions.
+  - name: Wallets
+    description: Query token balances and locked amounts.
+paths:
+  /settlements:
+    post:
+      tags: [Settlements]
+      operationId: createSettlement
+      summary: Create a settlement instruction
+      description: |
+        Creates a DvP instruction to exchange bond tokens for cash tokens between
+        two wallets. The instruction starts in `PENDING_AFFIRMATION` and does not
+        move any tokens until both parties affirm it.
+
+        Send an `Idempotency-Key` header so that a retried request does not
+        create a second instruction.
+      security:
+        - oauth2: [settlements:write]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettlementRequest'
+            example:
+              bondId: BOND-2026-0001
+              bondAmount: 1000000
+              settlementAsset: TOKENISED_COMMERCIAL_BANK_MONEY
+              cashTokenId: EUR-CASH
+              cashAmount: 99850000
+              sellerWalletId: WALLET-SELLER-01
+              buyerWalletId: WALLET-BUYER-07
+              intendedSettlementDate: '2026-12-21'
+              settlementDeadline: '2026-12-21T16:00:00Z'
+      responses:
+        '201':
+          description: Instruction created. No tokens have moved yet.
+          headers:
+            Location:
+              description: URL of the new settlement instruction.
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+              example:
+                settlementId: STL-000142
+                status: PENDING_AFFIRMATION
+                bondId: BOND-2026-0001
+                bondAmount: 1000000
+                settlementAsset: TOKENISED_COMMERCIAL_BANK_MONEY
+                cashTokenId: EUR-CASH
+                cashAmount: 99850000
+                sellerWalletId: WALLET-SELLER-01
+                buyerWalletId: WALLET-BUYER-07
+                affirmedBySeller: false
+                affirmedByBuyer: false
+                intendedSettlementDate: '2026-12-21'
+                settlementDeadline: '2026-12-21T16:00:00Z'
+                createdAt: '2026-12-19T10:15:02Z'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: An instruction with this idempotency key already exists with different content.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: IDEMPOTENCY_CONFLICT
+                message: The idempotency key was already used for a different request.
+    get:
+      tags: [Settlements]
+      operationId: listSettlements
+      summary: List settlement instructions
+      description: |
+        Returns the settlement instructions the caller is allowed to see.
+        Participants see only instructions where one of their wallets is buyer
+        or seller. Custodians see all instructions.
+      security:
+        - oauth2: [settlements:read]
+      parameters:
+        - name: status
+          in: query
+          description: Return only instructions in this status.
+          schema:
+            $ref: '#/components/schemas/SettlementStatus'
+        - name: bondId
+          in: query
+          description: Return only instructions for this bond.
+          schema:
+            type: string
+        - name: limit
+          in: query
+          description: Maximum number of results per page.
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+        - name: cursor
+          in: query
+          description: Cursor returned as `nextCursor` by the previous page.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A page of settlement instructions.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Settlement'
+                  nextCursor:
+                    type: string
+                    nullable: true
+                    description: Pass this value as `cursor` to get the next page. Null on the last page.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /settlements/{settlementId}:
+    get:
+      tags: [Settlements]
+      operationId: getSettlement
+      summary: Get a settlement instruction
+      description: Returns the current status and details of one settlement instruction.
+      security:
+        - oauth2: [settlements:read]
+      parameters:
+        - $ref: '#/components/parameters/SettlementId'
+      responses:
+        '200':
+          description: The settlement instruction.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+              example:
+                settlementId: STL-000142
+                status: SETTLED
+                bondId: BOND-2026-0001
+                bondAmount: 1000000
+                settlementAsset: TOKENISED_COMMERCIAL_BANK_MONEY
+                cashTokenId: EUR-CASH
+                cashAmount: 99850000
+                sellerWalletId: WALLET-SELLER-01
+                buyerWalletId: WALLET-BUYER-07
+                affirmedBySeller: true
+                affirmedByBuyer: true
+                intendedSettlementDate: '2026-12-21'
+                settlementDeadline: '2026-12-21T16:00:00Z'
+                createdAt: '2026-12-19T10:15:02Z'
+                settledAt: '2026-12-21T09:02:47Z'
+                ledgerTxRef: '0x8f3c...a91e'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /settlements/{settlementId}/affirmations:
+    post:
+      tags: [Settlements]
+      operationId: affirmSettlement
+      summary: Affirm a settlement instruction
+      description: |
+        Records the caller's agreement to the instruction as buyer or seller.
+        The platform derives the role from the caller's wallet. When both
+        parties have affirmed, the status changes to `READY` and the platform
+        starts locking tokens.
+      security:
+        - oauth2: [settlements:affirm]
+      parameters:
+        - $ref: '#/components/parameters/SettlementId'
+      responses:
+        '200':
+          description: Affirmation recorded. The response shows the updated instruction.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: The caller is neither the buyer nor the seller of this instruction.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: NOT_A_PARTY
+                message: The caller's wallet is not party to this settlement.
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/InvalidState'
+  /settlements/{settlementId}/cancellation:
+    post:
+      tags: [Settlements]
+      operationId: cancelSettlement
+      summary: Cancel a settlement instruction
+      description: |
+        Cancels an instruction that has not yet locked any tokens. Only the
+        dealer that created the instruction can cancel it, and only while the
+        status is `PENDING_AFFIRMATION` or `READY`.
+      security:
+        - oauth2: [settlements:write]
+      parameters:
+        - $ref: '#/components/parameters/SettlementId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason:
+                  type: string
+                  maxLength: 500
+                  description: Why the instruction is cancelled. Stored in the audit trail.
+            example:
+              reason: Trade amended by the parties; a new instruction will follow.
+      responses:
+        '200':
+          description: Instruction cancelled. No tokens moved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Settlement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/InvalidState'
+  /wallets/{walletId}/balances:
+    get:
+      tags: [Wallets]
+      operationId: getWalletBalances
+      summary: Get wallet balances
+      description: |
+        Returns the available and locked balance of every token in a wallet.
+        Locked amounts are reserved for settlements in status `LOCKED` and
+        cannot be used for other transfers until the settlement completes or
+        fails.
+      security:
+        - oauth2: [wallets:read]
+      parameters:
+        - name: walletId
+          in: path
+          required: true
+          description: Identifier of the wallet.
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Balances by token.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  walletId:
+                    type: string
+                  balances:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Balance'
+              example:
+                walletId: WALLET-BUYER-07
+                balances:
+                  - tokenId: EUR-CASH
+                    available: 150000000
+                    locked: 99850000
+                  - tokenId: BOND-2026-0001
+                    available: 0
+                    locked: 0
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: Client credentials issued to each authorised participant, dealer and custodian.
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.com/oauth2/token
+          scopes:
+            settlements:read: Read settlement instructions
+            settlements:write: Create and cancel settlement instructions
+            settlements:affirm: Affirm settlement instructions
+            wallets:read: Read wallet balances
+  parameters:
+    SettlementId:
+      name: settlementId
+      in: path
+      required: true
+      description: Identifier of the settlement instruction, returned when it was created.
+      schema:
+        type: string
+        example: STL-000142
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Unique value per intended instruction (for example, a UUID). Reusing it returns the original instruction.
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    SettlementStatus:
+      type: string
+      description: |
+        - `PENDING_AFFIRMATION`: created, waiting for buyer and seller.
+        - `READY`: both parties affirmed; locking is about to start.
+        - `LOCKED`: both legs are reserved in the wallets.
+        - `SETTLED`: both legs moved in one ledger transaction. Final.
+        - `FAILED`: a leg could not be locked before the deadline; all locks released. Final.
+        - `CANCELLED`: cancelled by the dealer before locking. Final.
+      enum: [PENDING_AFFIRMATION, READY, LOCKED, SETTLED, FAILED, CANCELLED]
+    SettlementRequest:
+      type: object
+      required: [bondId, bondAmount, settlementAsset, cashAmount, sellerWalletId, buyerWalletId, intendedSettlementDate, settlementDeadline]
+      properties:
+        settlementAsset:
+          type: string
+          enum: [TOKENISED_COMMERCIAL_BANK_MONEY, CENTRAL_BANK_MONEY]
+          description: Asset that settles the cash leg. See "Settlement asset" in the API description.
+        bondId:
+          type: string
+          description: Identifier of the tokenised bond.
+        bondAmount:
+          type: integer
+          minimum: 1
+          description: Nominal amount of the bond to deliver.
+        cashTokenId:
+          type: string
+          description: Identifier of the cash token used for payment. Required when `settlementAsset` is `TOKENISED_COMMERCIAL_BANK_MONEY`.
+        buyerCashAccountId:
+          type: string
+          description: Buyer's cash account in the central bank system. Required when `settlementAsset` is `CENTRAL_BANK_MONEY`.
+        sellerCashAccountId:
+          type: string
+          description: Seller's cash account in the central bank system. Required when `settlementAsset` is `CENTRAL_BANK_MONEY`.
+        cashAmount:
+          type: integer
+          minimum: 1
+          description: Amount to pay, in minor units of the currency.
+        sellerWalletId:
+          type: string
+          description: Wallet that delivers the bond tokens.
+        buyerWalletId:
+          type: string
+          description: Wallet that pays with cash tokens. Must differ from the seller wallet.
+        intendedSettlementDate:
+          type: string
+          format: date
+          description: Business date on which the parties expect to settle.
+        settlementDeadline:
+          type: string
+          format: date-time
+          description: Latest time to lock both legs. After it, the instruction fails and locks are released.
+    Settlement:
+      allOf:
+        - $ref: '#/components/schemas/SettlementRequest'
+        - type: object
+          properties:
+            settlementId:
+              type: string
+            status:
+              $ref: '#/components/schemas/SettlementStatus'
+            affirmedBySeller:
+              type: boolean
+            affirmedByBuyer:
+              type: boolean
+            createdAt:
+              type: string
+              format: date-time
+            settledAt:
+              type: string
+              format: date-time
+              nullable: true
+              description: Present only when the status is `SETTLED`.
+            ledgerTxRef:
+              type: string
+              nullable: true
+              description: Reference of the ledger transaction that moved the bond tokens (and the cash tokens, for tokenised commercial bank money). Present only when the status is `SETTLED`.
+            cashLegRef:
+              type: string
+              nullable: true
+              description: Payment reference in the central bank system. Present only when `settlementAsset` is `CENTRAL_BANK_MONEY` and the status is `SETTLED`.
+            failureReason:
+              type: string
+              nullable: true
+              enum: [INSUFFICIENT_BOND_BALANCE, INSUFFICIENT_CASH_BALANCE, CASH_LEG_REJECTED, WALLET_NOT_AUTHORISED, DEADLINE_EXPIRED]
+              description: Present only when the status is `FAILED`.
+    Balance:
+      type: object
+      properties:
+        tokenId:
+          type: string
+        available:
+          type: integer
+          description: Amount free to use, in nominal units (bonds) or minor units (cash).
+        locked:
+          type: integer
+          description: Amount reserved for settlements in progress.
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Stable, machine-readable error code.
+        message:
+          type: string
+          description: Human-readable explanation.
+        details:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              issue:
+                type: string
+  responses:
+    ValidationError:
+      description: The request is malformed or breaks a rule (for example, buyer and seller wallets are the same).
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: VALIDATION_ERROR
+            message: The request contains invalid fields.
+            details:
+              - field: buyerWalletId
+                issue: Must differ from sellerWalletId.
+    Unauthorized:
+      description: The access token is missing, expired or invalid.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: UNAUTHORIZED
+            message: A valid access token is required.
+    Forbidden:
+      description: The caller lacks the scope or role for this operation.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: FORBIDDEN
+            message: The caller is not allowed to perform this operation.
+    NotFound:
+      description: No resource exists with this identifier, or the caller cannot see it.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: NOT_FOUND
+            message: Settlement STL-000999 was not found.
+    InvalidState:
+      description: The operation is not allowed in the instruction's current status.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: INVALID_STATE
+            message: Settlement STL-000142 is LOCKED and can no longer be cancelled.

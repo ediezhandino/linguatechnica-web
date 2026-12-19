@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenised Bond Settlement API reference: Lingua Technica portfolio</title>
+<meta name="description" content="API reference for the Tokenised Bond Settlement API, an illustrative OpenAPI specification from the Lingua Technica documentation portfolio.">
+<link rel="canonical" href="https://www.linguatechnica.es/tokenised-bond-settlement-api-reference">
+<meta property="og:title" content="Tokenised Bond Settlement API reference: Lingua Technica portfolio">
+<meta property="og:description" content="API reference for the Tokenised Bond Settlement API, an illustrative OpenAPI specification from the Lingua Technica documentation portfolio.">
+<meta property="og:url" content="https://www.linguatechnica.es/tokenised-bond-settlement-api-reference">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<script>if(new URLSearchParams(location.search).has('embed'))document.documentElement.classList.add('embed')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+ /* Redoc reads its look from custom properties on :root; these selectors outrank its own. */
+ html:root,html:root.dark{--font-family-base:var(--sans);--bg-color:var(--paper);--text-color-primary:var(--ink)}
+ .refhead{padding:18px 0 14px;border-bottom:1px solid var(--rule)}
+ .refhead .crumb{margin:0 0 8px}
+ .refhead p{margin:0;font:500 15px/1.5 var(--sans);color:var(--label);max-width:none}
+ .refhead a{color:var(--ink)}
+ #redoc{min-height:60vh}
+ .wait{padding:48px max(4vw,18px);font:500 16px/1.5 var(--sans);color:var(--label)}
+ .embed .top,.embed .refhead,.embed .foot,.embed .skip{display:none}
+</style>
+<script type="importmap">
+{
+ "imports":{"redoc":"https://cdn.jsdelivr.net/npm/redoc@3.4.1/bundles/redoc.standalone.js"},
+ "integrity":{"https://cdn.jsdelivr.net/npm/redoc@3.4.1/bundles/redoc.standalone.js":"sha384-HPATjpIiwv385zekFrf5Iz+s6tkk0zOmUjtM5CAV7L7Nsc+Y2lIcz8Yk2beZ+VJV"}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#redoc">Skip to the reference</a>
+<header class="top">
+ <a class="brand" href="/"><span class="mono" aria-hidden="true">LT</span><span>Lingua Technica</span></a>
+ <nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/portfolio" aria-current="page">Portfolio</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+</header>
+<main id="main">
+ <div class="refhead">
+  <div class="wrap">
+   <p class="crumb"><a href="/portfolio">Portfolio</a> / <a href="/tokenised-bond-settlement-api">Tokenised Bond Settlement API</a></p>
+   <p>Illustrative writing sample. The reference below is generated from the <a href="/tokenised-bond-settlement-api.yaml" download>OpenAPI 3.0 file (YAML)</a>.</p>
+  </div>
+ </div>
+ <div id="redoc"><p class="wait">Loading the API reference.</p></div>
+ <noscript><p class="wait">This reference needs JavaScript. You can <a href="/tokenised-bond-settlement-api.yaml" download>download the OpenAPI file (YAML)</a> instead.</p></noscript>
+</main>
+<footer class="foot">
+ <div class="wrap footgrid">
+  <p>Lingua Technica, Madrid</p>
+  <p><a href="mailto:info@linguatechnica.es">info@linguatechnica.es</a></p>
+  <p><a href="tel:+34630424875">+34 630 42 48 75</a></p>
+ </div>
+</footer>
+<script type="module">
+const el = document.getElementById('redoc');
+const head = document.querySelector('.top');
+try {
+  const { init } = await import('redoc');
+  init('/tokenised-bond-settlement-api.yaml', {
+    disableTelemetry: true,
+    router: 'hash',
+    scrollYOffset: () => (head && head.offsetParent !== null ? head.offsetHeight : 0)
+  }, el);
+} catch (e) {
+  el.innerHTML = '<p class="wait">The API reference could not load. You can <a href="/tokenised-bond-settlement-api.yaml" download>download the OpenAPI file (YAML)</a> instead.</p>';
+}
+</script>
+</body>
+</html>
