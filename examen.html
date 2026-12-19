@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECB payments exam</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="An exam centre for a sixteen-module payments course: TARGET Services, SEPA and instant payments, ISO 20022, regulation, the digital euro, Stripe, docs-as-code, instant payment exceptions, tokenised settlement and Appia. Each module has multiple-choice questions marked on the spot and open questions marked against a model answer. A marks grid on a mint band shows the best score for every module, with a mixed final exam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA a printed exam paper: a marks grid on the cover, numbered questions inside, marks in the margin
+   PICTURE the marks grid, four days by four hours, each sheet filled to its best score
+   COLOUR white and black, one field of mint #b8f5d0; night black with mint as ink
+   TYPE Space Grotesk 700 for titles and marks, Inter for text
+   LAYOUT title across the top of the mint band, grid full width beneath; phone stacks the grid in one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f2f2f2);--mint:light-dark(#b8f5d0,#123d27);--mintink:light-dark(#0b0b0b,#b8f5d0);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f4f4f4,#171717);--ok:light-dark(#0d7a43,#6fe0a1);--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mark{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.cover{background:var(--mint);color:var(--mintink);padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:24px}
+.top h1{font-size:clamp(32px,5vw,48px);margin:0 0 6px}
+.top p{margin:0;max-width:60ch}
+.tally{display:flex;gap:28px}
+.tally div{font-size:14px}
+.tally b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,4vw,40px);line-height:1}
+.grid{display:grid;grid-template-columns:5.5em repeat(4,minmax(0,1fr));gap:8px}
+.day{font-weight:600;font-size:14px;align-self:center}
+.sheet{display:block;text-align:left;border:1.5px solid var(--mintink);background:var(--bg);color:var(--ink);padding:12px 12px 10px;min-height:108px;position:relative;overflow:hidden;border-radius:4px}
+.sheet:hover{transform:translateY(-2px)}
+.sheet{transition:transform .15s}
+.sheet .num{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px}
+.sheet .name{display:block;font-size:14px;line-height:1.3;margin-top:2px}
+.sheet .sc{display:block;font-size:13px;margin-top:8px}
+.sheet .fill{position:absolute;left:0;bottom:0;height:6px;background:var(--ok)}
+.sheet.pass .num::after{content:" \2713";color:var(--ok)}
+.finalbtn{margin-top:16px;display:inline-flex;align-items:center;gap:10px;background:var(--mintink);color:var(--mint);border:0;padding:12px 20px;min-height:44px;border-radius:4px;font-weight:600}
+.small{font-size:13px;opacity:.8}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.day{grid-column:1/-1;margin-top:6px}}
+</style>
+<header class="cover">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>ECB payments exam</h1>
+    <p>Sixteen modules, eight questions each. Multiple-choice answers are marked at once; open answers are marked against the model answer. Pass mark: 7 out of 10.</p>
+    <p><a href="/curso" style="color:inherit">Open the course</a></p>
+   </div>
+   <div class="tally" aria-live="polite">
+    <div><b id="passed">0/16</b>modules passed</div>
+    <div><b id="avg">&ndash;</b>average best score</div>
+   </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <button class="finalbtn" id="finalbtn" type="button">Final exam: 20 questions from every module</button>
+  <p class="small" id="finalnote"></p>
+ </div>
+</header>
+
+<style>
+.paper{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.paper .wrap{max-width:820px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.back{background:none;border:0;padding:10px 0;color:var(--ink);text-decoration:underline;min-height:44px}
+.paper h2{font-size:clamp(28px,4vw,38px);margin:4px 0 6px}
+.lead{margin:0 0 20px}
+.q{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:0 12px}
+.q .qn{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px}
+.q .mark{font-weight:700;font-size:20px;white-space:nowrap}
+.q p.qt{margin:0 0 12px;font-weight:500}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:4px;padding:10px 12px;min-height:44px;background:var(--bg);color:var(--ink);text-align:left}
+.opt[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+.opt .k{font-weight:600;min-width:1.4em}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+textarea{width:100%;min-height:150px;font:16px/1.5 Inter,system-ui,sans-serif;padding:12px;border:1.5px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{margin-top:12px;padding:12px 14px;background:var(--soft);border-left:4px solid var(--line);font-size:15px}
+.fb.ok{border-left-color:var(--ok)}.fb.no{border-left-color:var(--bad)}
+.fb h4{margin:8px 0 4px;font-size:14px}
+.fb ul{margin:0;padding-left:1.2em}
+.fb label{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.fb input{width:20px;height:20px;margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center}
+.primary{background:var(--ink);color:var(--bg);border:0;border-radius:4px;padding:12px 22px;min-height:44px;font-weight:600}
+.primary[disabled]{opacity:.5;cursor:default}
+.ghost{background:none;border:1.5px solid var(--ink);color:var(--ink);border-radius:4px;padding:10px 18px;min-height:44px}
+.result{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,4vw,36px);font-weight:700}
+.status{font-size:14px}
+.hint{font-size:14px;opacity:.85}
+@media(max-width:600px){.q{grid-template-columns:1.8em minmax(0,1fr)}.q .mark{grid-column:2;margin-top:8px}}
+</style>
+<main class="paper" id="paper" hidden>
+ <div class="wrap">
+  <div class="bar"><button class="back" type="button" id="back">&larr; All modules</button><span class="status" id="count"></span></div>
+  <h2 id="ptitle"></h2>
+  <p class="lead hint" id="plead"></p>
+  <div id="qs"></div>
+  <div class="actions">
+   <button class="primary" type="button" id="submit">Mark my answers</button>
+   <button class="ghost" type="button" id="retry" hidden>Try again</button>
+   <span class="result" id="total" aria-live="polite"></span>
+  </div>
+  <p class="hint" id="note"></p>
+ </div>
+</main>
+
+<script src="/examen-questions.js"></script>
+<script>
+{
+const E = window.EXAM || [];
+const LS = 'ecbExam.v1', LD = 'ecbExam.drafts.v1';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let scores = load(LS), drafts = load(LD), db = null, sample = null, sampleOk = true;
+let cur = null; // current attempt
+
+function shuffle(a){ const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+const fmt = x => (Math.round(x * 10) / 10).toString();
+
+function renderGrid(){
+  const g = $('grid'); let html = '';
+  for (const d of [...new Set(E.map(m => m.day))]) {
+    html += `<div class="day">Day ${d}</div>`;
+    for (const m of E.filter(m => m.day === d)) {
+      const s = scores['m' + m.n];
+      const best = s ? s.best : null;
+      html += `<button type="button" class="sheet${best !== null && best >= 7 ? ' pass' : ''}" data-m="${m.n}">
+        <span class="num">${m.n}</span><span class="name">${esc(m.title)}</span>
+        <span class="sc">${best === null ? 'Not taken yet' : 'Best ' + fmt(best) + '/10 · ' + s.attempts + (s.attempts === 1 ? ' attempt' : ' attempts')}</span>
+        <span class="fill" style="width:${best === null ? 0 : best * 10}%"></span></button>`;
+    }
+  }
+  g.innerHTML = html;
+  const taken = E.map(m => scores['m' + m.n]).filter(Boolean);
+  $('passed').textContent = taken.filter(s => s.best >= 7).length + '/' + E.length;
+  $('avg').textContent = taken.length ? fmt(taken.reduce((a, s) => a + s.best, 0) / taken.length) : '–';
+  const f = scores.final;
+  $('finalnote').textContent = f ? `Final exam best: ${f.best}% · ${f.attempts} ${f.attempts === 1 ? 'attempt' : 'attempts'}` : 'Take it once every module is passed, and again the day before the interview.';
+}
+
+function build(kind, m){
+  let items;
+  if (kind === 'final') {
+    const mcs = shuffle(E.flatMap(mm => mm.qs.filter(q => q.t === 'mc').map(q => ({...q, from: mm.n})))).slice(0, 18);
+    const ops = shuffle(E.flatMap(mm => mm.qs.filter(q => q.t === 'open').map(q => ({...q, from: mm.n})))).slice(0, 2);
+    items = [...mcs, ...ops];
+  } else items = m.qs.map(q => ({...q, from: m.n}));
+  return items.map((q, i) => ({...q, i, order: q.t === 'mc' ? shuffle(q.o.map((_, k) => k)) : null, pick: null, text: '', got: null, res: null}));
+}
+
+function open(kind, n){
+  const m = kind === 'final' ? null : E.find(x => x.n === n);
+  if (kind !== 'final' && !m) return home();
+  const key = kind === 'final' ? 'final' : 'm' + n;
+  cur = {kind, key, m, items: build(kind, m), marked: false};
+  const d = drafts[key] || {};
+  cur.items.forEach(q => { if (q.t === 'open' && kind !== 'final' && d[q.i]) q.text = d[q.i]; });
+  $('ptitle').textContent = kind === 'final' ? 'Final exam' : `Module ${m.n} · ${m.title}`;
+  $('plead').textContent = kind === 'final' ? '18 multiple-choice questions and 2 open questions, drawn at random from all sixteen modules. Pass mark: 70%.' : 'Six multiple-choice questions (1 mark each) and two open questions (up to 2 marks each). Answer in English, as you would aloud.';
+  $('paper').hidden = false; document.querySelector('.cover').hidden = true; $('total').textContent = ''; $('note').textContent = '';
+  $('retry').hidden = true; $('submit').hidden = false; $('submit').disabled = false;
+  renderQs(); window.scrollTo(0, 0);
+}
+
+function renderQs(){
+  const L = 'ABCD';
+  $('qs').innerHTML = cur.items.map(q => {
+    const mark = `<span class="mark" id="mk${q.i}"></span>`;
+    const src = cur.kind === 'final' ? ` <span class="hint">(Module ${q.from})</span>` : '';
+    if (q.t === 'mc') return `<div class="q"><span class="qn">${q.i + 1}</span><div><p class="qt">${esc(q.q)}${src}</p><div class="opts">${q.order.map((k, j) =>
+      `<button type="button" class="opt" data-q="${q.i}" data-k="${k}" aria-pressed="${q.pick === k}"><span class="k">${L[j]}</span><span>${esc(q.o[k])}</span></button>`).join('')}</div><div id="fb${q.i}"></div></div>${mark}</div>`;
+    return `<div class="q"><span class="qn">${q.i + 1}</span><div><p class="qt">${esc(q.q)}${src}</p><label class="hint" for="ta${q.i}">Your answer</label><textarea id="ta${q.i}" data-q="${q.i}">${esc(q.text)}</textarea><div id="fb${q.i}"></div></div>${mark}</div>`;
+  }).join('');
+  updateCount();
+}
+
+function updateCount(){
+  const done = cur.items.filter(q => q.t === 'mc' ? q.pick !== null : q.text.trim().length > 20).length;
+  $('count').textContent = `${done} of ${cur.items.length} answered`;
+}
+
+async function grade(q){
+  const prompt = `You are the examiner for a course that prepares a technical writer for an interview on an ECB payments documentation contract. Mark the candidate's answer to one open question.
+
+Question: ${q.q}
+
+Model answer: ${q.model}
+
+Key points:
+${q.points.map(p => '- ' + p).join('\n')}
+
+Candidate's answer:
+"""${q.text}"""
+
+Judge content, not wording: give credit for a key point made in other words, and take marks off for anything factually wrong. Reply with JSON only, no other text:
+{"score": <integer 0-10>, "covered": [key points the answer covers], "missing": [key points it misses], "errors": [factual errors, if any], "feedback": "two or three plain sentences to the candidate, in English"}`;
+  const r = await sample(prompt, {modelTier: 'default'});
+  const t = r && r.text || '';
+  const j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+  return {score: Math.max(0, Math.min(10, Number(j.score) || 0)), covered: j.covered || [], missing: j.missing || [], errors: j.errors || [], feedback: String(j.feedback || '')};
+}
+
+function list(title, arr){
+  if (!arr || !arr.length) return null;
+  const box = document.createElement('div'); const h = document.createElement('h4'); h.textContent = title; box.append(h);
+  const ul = document.createElement('ul'); for (const a of arr) { const li = document.createElement('li'); li.textContent = String(a); ul.append(li); } box.append(ul); return box;
+}
+
+function selfAssess(q, fb){
+  fb.className = 'fb'; fb.innerHTML = '';
+  const p = document.createElement('p'); p.textContent = 'Mark yourself: tick each key point your answer covers.'; fb.append(p);
+  q.points.forEach((pt, k) => { const l = document.createElement('label'); const c = document.createElement('input'); c.type = 'checkbox'; c.dataset.q = q.i; c.dataset.p = k; const s = document.createElement('span'); s.textContent = pt; l.append(c, s); fb.append(l); });
+  const m = list('Model answer', [q.model]); if (m) fb.append(m);
+  q.res = {score: 0, self: true};
+}
+
+async function mark(){
+  $('submit').disabled = true; cur.marked = true;
+  let pts = 0, max = 0;
+  const per = cur.kind === 'final' ? 1 : 1, openW = cur.kind === 'final' ? 3 : 2;
+  for (const q of cur.items) {
+    const fb = $('fb' + q.i); const mk = $('mk' + q.i);
+    if (q.t === 'mc') {
+      max += per; const ok = q.pick === q.a; q.got = ok ? per : 0; pts += q.got;
+      document.querySelectorAll(`.opt[data-q="${q.i}"]`).forEach(b => { const k = +b.dataset.k; b.disabled = true; if (k === q.a) b.classList.add('right'); else if (k === q.pick) b.classList.add('wrong'); });
+      fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.textContent = (ok ? 'Correct. ' : (q.pick === null ? 'Not answered. ' : 'Not quite. ')) + q.why;
+      mk.textContent = q.got + '/' + per;
+    }
+  }
+  for (const q of cur.items.filter(q => q.t === 'open')) {
+    max += openW; const fb = $('fb' + q.i); const mk = $('mk' + q.i);
+    $('ta' + q.i).readOnly = true;
+    if (q.text.trim().length < 20) { q.got = 0; fb.className = 'fb no'; fb.textContent = 'Not answered. Model answer: ' + q.model; mk.textContent = '0/' + openW; continue; }
+    if (sample && sampleOk) {
+      fb.className = 'fb'; fb.textContent = 'Marking your answer…';
+      try {
+        const r = await grade(q); q.res = r; q.got = Math.round(r.score / 10 * openW * 10) / 10; pts += q.got;
+        fb.className = 'fb ' + (r.score >= 7 ? 'ok' : 'no'); fb.innerHTML = '';
+        const p = document.createElement('p'); p.textContent = r.score + '/10. ' + r.feedback; fb.append(p);
+        for (const [t, a] of [['Covered', r.covered], ['Missing', r.missing], ['Errors', r.errors], ['Model answer', [q.model]]]) { const b = list(t, a); if (b) fb.append(b); }
+        mk.textContent = fmt(q.got) + '/' + openW; continue;
+      } catch (e) { if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) sampleOk = false; }
+    }
+    selfAssess(q, fb); mk.textContent = '0/' + openW;
+  }
+  cur.pts = pts; cur.max = max; finish();
+}
+
+function finish(){
+  const selfOpen = cur.items.filter(q => q.t === 'open' && q.res && q.res.self);
+  let pts = cur.items.reduce((a, q) => a + (q.got || 0), 0);
+  const openW = cur.kind === 'final' ? 3 : 2;
+  for (const q of selfOpen) { const ticks = document.querySelectorAll(`input[data-q="${q.i}"]:checked`).length; q.got = Math.round(ticks / q.points.length * openW * 10) / 10; $('mk' + q.i).textContent = fmt(q.got) + '/' + openW; pts += q.got; }
+  const isFinal = cur.kind === 'final';
+  const val = isFinal ? Math.round(pts / cur.max * 100) : Math.round(pts * 10) / 10;
+  const pass = isFinal ? val >= 70 : val >= 7;
+  $('total').textContent = isFinal ? `${val}% · ${pass ? 'Passed' : 'Not yet'}` : `${fmt(val)}/10 · ${pass ? 'Passed' : 'Not yet'}`;
+  $('submit').hidden = !selfOpen.length; $('submit').disabled = false; $('submit').textContent = 'Update my self-marks';
+  $('submit').onclick = selfOpen.length ? () => { finish(); } : null;
+  $('retry').hidden = false;
+  const weak = isFinal ? [...new Set(cur.items.filter(q => (q.got || 0) < (q.t === 'mc' ? 1 : 2)).map(q => q.from))].sort((a, b) => a - b) : [];
+  $('note').textContent = isFinal && weak.length ? 'Revise modules ' + weak.join(', ') + '.' : ((!sample || !sampleOk) && cur.items.some(q => q.t === 'open') ? 'Automatic marking of open answers is not available here, so mark them yourself against the key points.' : '');
+  record(val, weak);
+}
+
+function record(val, weak){
+  const k = cur.key, s = scores[k] || {best: 0, attempts: 0};
+  if (!cur.recorded) { cur.prevBest = s.attempts ? (s.best || 0) : 0; s.attempts += 1; cur.recorded = true; }
+  s.best = Math.max(cur.prevBest, val); s.last = val; s.date = new Date().toLocaleDateString('en-GB');
+  scores[k] = s; save(LS, scores); renderGrid();
+  if (db) {
+    const wrong = cur.items.filter(q => q.t === 'mc' && q.got === 0).map(q => q.q);
+    const answers = cur.items.filter(q => q.t === 'open').map(q => ({q: q.q, answer: q.text, score: q.res && !q.res.self ? q.res.score : null}));
+    db.doc('progress/' + k).set({best: s.best, last: s.last, attempts: s.attempts, updated: Date.now(), wrong, answers, weak: weak || []}).catch(() => {});
+  }
+  if (cur.kind !== 'final') { delete drafts[k]; save(LD, drafts); }
+}
+
+function home(){ $('paper').hidden = true; document.querySelector('.cover').hidden = false; cur = null; renderGrid(); window.scrollTo(0, 0); }
+function route(){
+  const h = location.hash.slice(1);
+  if (h === 'final') return open('final');
+  const m = /^module-(\d+)$/.exec(h); if (m) return open('module', +m[1]);
+  home();
+}
+
+$('grid').addEventListener('click', e => { const b = e.target.closest('.sheet'); if (b) { location.hash = 'module-' + b.dataset.m; } });
+$('finalbtn').addEventListener('click', () => { location.hash = 'final'; });
+$('back').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search); home(); });
+$('retry').addEventListener('click', () => { const k = cur.kind, n = cur.m && cur.m.n; $('submit').textContent = 'Mark my answers'; $('submit').onclick = null; open(k, n); });
+$('submit').addEventListener('click', () => { if (cur && !cur.marked) mark(); });
+$('qs').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || !cur || cur.marked) return;
+  const q = cur.items[+b.dataset.q]; q.pick = +b.dataset.k;
+  document.querySelectorAll(`.opt[data-q="${q.i}"]`).forEach(x => x.setAttribute('aria-pressed', String(+x.dataset.k === q.pick)));
+  updateCount();
+});
+$('qs').addEventListener('input', e => {
+  const t = e.target; if (t.tagName !== 'TEXTAREA' || !cur) return;
+  const q = cur.items[+t.dataset.q]; q.text = t.value; updateCount();
+  if (cur.kind !== 'final') { drafts[cur.key] = drafts[cur.key] || {}; drafts[cur.key][q.i] = t.value; save(LD, drafts); }
+});
+$('qs').addEventListener('change', e => { if (e.target.type === 'checkbox' && cur && cur.marked) finish(); });
+window.addEventListener('hashchange', route);
+
+route();
+
+if (window.claude && window.claude.use) {
+  window.claude.use('sample').then(s => { sample = s; }).catch(() => {});
+  window.claude.use('db').then(async d => {
+    if (!d) return; db = d;
+    try {
+      const snap = await d.collection('progress').get();
+      for (const doc of snap.docs) {
+        const v = doc.data(), k = doc.id || (doc.ref && doc.ref.id), s = scores[k];
+        if (!k || !v) continue;
+        if (!s || (v.best > s.best) || (v.attempts > s.attempts)) scores[k] = {best: Math.max(v.best || 0, s ? s.best : 0), last: v.last, attempts: Math.max(v.attempts || 0, s ? s.attempts : 0), date: s && s.date};
+      }
+      save(LS, scores); if (!cur) renderGrid();
+    } catch (e) {}
+  }).catch(() => {});
+}
+}
+</script>
+</body>
+</html>
