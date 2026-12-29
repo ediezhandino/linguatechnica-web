@@ -135,3 +135,5 @@ mark{background:linear-gradient(var(--mark),var(--mark)) no-repeat 0 60%/100% 70
  .lang{order:2;margin-left:auto}
  .nav{order:3;flex-basis:100%;margin-left:0;gap:0 20px}
 }
+.desc{max-width:760px;margin:4px 0 28px}
+.desc p{margin:0 0 14px}
