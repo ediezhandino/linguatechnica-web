@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellio: referencias de cliente a partir de la documentación del proyecto: Lingua Technica portfolio</title>
+<meta name="description" content="Tabellio, herramienta de IA propia de Lingua Technica que convierte propuestas, pliegos, contratos y comentarios en referencias de cliente, con cada afirmación ligada a su fuente.">
+<link rel="canonical" href="https://www.linguatechnica.es/es/tabellio">
+<link rel="alternate" hreflang="en" href="https://www.linguatechnica.es/tabellio">
+<link rel="alternate" hreflang="es" href="https://www.linguatechnica.es/es/tabellio">
+<link rel="alternate" hreflang="x-default" href="https://www.linguatechnica.es/tabellio">
+<meta property="og:title" content="Tabellio: referencias de cliente a partir de la documentación del proyecto: Lingua Technica portfolio">
+<meta property="og:description" content="Tabellio, herramienta de IA propia de Lingua Technica que convierte propuestas, pliegos, contratos y comentarios en referencias de cliente, con cada afirmación ligada a su fuente.">
+<meta property="og:url" content="https://www.linguatechnica.es/es/tabellio">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+.case{max-width:860px}
+.case h2{font:700 24px/1.25 var(--sans);font-stretch:108%;margin:44px 0 12px}
+.case .steps{padding-left:1.4em}
+.case .steps li{margin:0 0 10px}
+.case .steps b{font-family:var(--sans)}
+.case q{font-family:var(--sans);font-size:.92em}
+.case table.ux{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--sans);margin:8px 0}
+.case .ux th{text-align:left;font:500 14px/1.2 var(--sans);font-stretch:75%;color:var(--label);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.case .ux th:nth-child(1){width:22%}
+.case .ux th:nth-child(3){width:28%}
+.case .ux td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:16px;line-height:1.5}
+.case .ux td:first-child{font-weight:600}
+.case .ux td:last-child{color:var(--label)}
+.case .ux td.pend{font-style:italic}
+@media (max-width:640px){
+ .case .ux thead{display:none}
+ .case .ux tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+ .case .ux td{display:block;border:0;padding:3px 0}
+ .case .ux td::before{content:attr(data-l);display:block;font:500 12px/1.3 var(--sans);color:var(--label);font-style:normal}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+ <a class="brand" href="/es/"><span class="mono" aria-hidden="true">LT</span><span>Lingua Technica</span></a>
+ <nav class="nav" aria-label="Principal"><a href="/es/#servicios">Servicios</a><a href="/es/portfolio" aria-current="page">Portfolio</a><a href="/es/#nosotros">Nosotros</a><a href="/es/#contacto">Contacto</a></nav>
+ <nav class="lang" aria-label="Language / Idioma"><a href="/tabellio" lang="en" aria-label="English">EN</a><a href="/es/tabellio" lang="es" hreflang="es" aria-label="Español" aria-current="page">ES</a></nav>
+</header>
+<main id="main">
+<section class="phead">
+ <div class="wrap">
+  <p class="crumb"><a href="/es/portfolio">Portfolio</a></p>
+  <div class="tb small">
+   <h1 class="tb-title">Tabellio: referencias de cliente a partir de la documentación del proyecto</h1>
+   <div class="tb-row">
+    <div class="f"><span class="k">Tipo</span><span class="v">Herramienta de IA propia (caso)</span></div>
+    <div class="f"><span class="k">Año</span><span class="v">2026</span></div>
+    <div class="f"><span class="k">Formato</span><span class="v">Flujo de trabajo y ejemplo</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="flush">
+ <div class="wrap">
+  <div class="case"><p>Las referencias de cliente son los documentos que los equipos comerciales reutilizan en las ofertas: qué necesitaba el cliente, qué se entregó, qué cambió y por qué eligió al proveedor. Redactar una suele llevar días, porque los datos están repartidos entre una propuesta, un pliego, un contrato marco y una ronda de correos con comentarios. Cuando falta un dato, quien redacta tiende a rellenar el hueco con algo verosímil, y la referencia deja de ser fiable.</p><p>Tabellio es la herramienta de redacción con IA de Lingua Technica para esta tarea, construida sobre una versión limitada de Claude y restringida a ella. Lee la documentación del proyecto, redacta la referencia en el modelo de la propia empresa y marca cada hueco como una pregunta para la persona que puede responderla. Diseñé el modelo de referencia y el flujo de trabajo, y reviso cada borrador contra sus fuentes antes de entregarlo. Está en producción en una consultora de datos e IA.</p><h2>Cómo funciona</h2><ol class="steps"><li><b>Inventario de fuentes.</b> Cada archivo se clasifica según lo que puede respaldar. Una propuesta muestra lo que se ofreció; un pliego, lo que pidió el cliente; un contrato, el cliente legal, las fechas y las condiciones de publicidad; las rondas de comentarios, correcciones y lecciones; el material de entrega, lo que de verdad se entregó y se midió.</li><li><b>Notas de evidencia.</b> Cada dato se anota con su archivo y su página, diapositiva o cláusula. Lo que solo aparece en la propuesta se marca como propuesto. Solo el material de entrega, el contrato o las palabras del cliente lo convierten en entregado.</li><li><b>Estado de publicación.</b> El contrato decide si la referencia puede ser interna, compartirse con clientes o publicarse. Si no hay cláusula de publicidad, el estado queda pendiente y se envía una pregunta al responsable de la cuenta.</li><li><b>Redacción en el modelo.</b> La referencia se escribe sección a sección: visión de negocio, visión tecnológica, resultados y lecciones aprendidas.</li><li><b>Rondas de comentarios.</b> Solo cambia lo que piden los revisores, y cada cambio queda registrado. Si los revisores se contradicen, o piden una afirmación que ningún documento respalda, la herramienta pregunta a una persona.</li><li><b>Comprobación.</b> Un script busca texto copiado de otras referencias, frases hechas, especulaciones y servicios de una plataforma cloud que no corresponde. Una lista de control cubre lo que el script no ve.</li><li><b>Entrega.</b> El archivo Word va acompañado de las preguntas abiertas agrupadas por responsable, los supuestos y las fuentes utilizadas.</li></ol><h2>Reglas para que sea fiable</h2><p>No se inventa nada: lo que los documentos no dicen se escribe como <q>PENDING: pregunta (responsable)</q>, sin suponer y sin dejarlo en blanco. Los resultados dicen lo que muestran los documentos, sin estimaciones ni cifras "típicas". El motivo por el que el cliente eligió al proveedor sale de la carta de adjudicación o de los comentarios del cliente; si solo aparece en la propuesta del propio proveedor, la referencia lo dice. Cada referencia cubre un proyecto y no reutiliza texto de otra.</p><h2>Ejemplo</h2><p>El proyecto es inventado, igual que sus documentos. La referencia está en inglés, como en producción. La tabla muestra fragmentos del borrador con la fuente de cada afirmación.</p><table class="ux"><thead><tr><th scope="col">Sección</th><th scope="col">Texto del borrador</th><th scope="col">Fuente</th></tr></thead><tbody><tr><td data-l="Sección">Cliente</td><td data-l="Texto del borrador">Rutalia Rail, a regional rail operator running 140 trains.</td><td data-l="Fuente">Contrato marco, cláusula 1</td></tr><tr><td data-l="Sección">Situación inicial</td><td data-l="Texto del borrador">Maintenance teams scheduled inspections by mileage. Sensor data sat in three systems that did not share train identifiers.</td><td data-l="Fuente">Pliego, apartado 2.1</td></tr><tr><td data-l="Sección">Objetivos</td><td data-l="Texto del borrador">Predict bogie failures at least 72 hours ahead, so repairs fit planned depot slots.</td><td data-l="Fuente">Pliego, apartado 2.3</td></tr><tr><td data-l="Sección">Solución (entregada)</td><td data-l="Texto del borrador">A data platform on AWS: sensor feeds land in Amazon S3, AWS Glue catalogues them and Amazon SageMaker trains the failure models.</td><td data-l="Fuente">Propuesta, diapositivas 8 a 11; informe de cierre, página 4</td></tr><tr><td data-l="Sección">Impacto</td><td data-l="Texto del borrador" class=pend>PENDING: Has Rutalia measured the change in unplanned train withdrawals since go-live? (Account manager)</td><td data-l="Fuente">Ningún documento da una cifra</td></tr><tr><td data-l="Sección">Por qué nos eligió el cliente</td><td data-l="Texto del borrador">In the proposal, the team offered a four-week pilot on one line before the full roll-out.</td><td data-l="Fuente">Propuesta, diapositiva 14 (sin carta de adjudicación)</td></tr><tr><td data-l="Sección">Qué salió mal</td><td data-l="Texto del borrador">One system recorded sensor timestamps in local time and the others in UTC. Aligning them took two sprints.</td><td data-l="Fuente">Ronda de comentarios, correo del responsable de datos del cliente</td></tr><tr><td data-l="Sección">Estado de publicación</td><td data-l="Texto del borrador">Pending confirmation. The contract has a confidentiality clause but says nothing about references.</td><td data-l="Fuente">Contrato marco, cláusula 12.2</td></tr></tbody></table><p class="small"><i>Rutalia Rail y sus documentos son ficticios.</i></p><h2>Para otras empresas</h2><p>Tabellio se puede configurar con el modelo de referencia, la plantilla y los pasos de revisión de otra empresa, y funciona en la propia cuenta de Claude de esa empresa. Escribe a <a href="mailto:info@linguatechnica.es">info@linguatechnica.es</a>.</p></div>
+  <nav class="pn" aria-label="Más muestras">
+   <p>Anterior<br><a href="/es/apachas-ux-writing">A Pachas: caso de UX writing</a></p>
+   <p class="r">Siguiente<br><a href="/es/postmortem-incident-123">Postmortem (incidente n.º 123)</a></p>
+  </nav>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap footgrid">
+  <p>Lingua Technica, Madrid</p>
+  <p><a href="mailto:info@linguatechnica.es">info@linguatechnica.es</a></p>
+  <p><a href="tel:+34630424875">+34 630 42 48 75</a></p>
+ </div>
+</footer>
+</body>
+</html>

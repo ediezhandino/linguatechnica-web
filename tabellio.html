@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabellio: Client References from Project Documents: Lingua Technica portfolio</title>
+<meta name="description" content="Tabellio, a proprietary AI tool by Lingua Technica that turns proposals, RFPs, contracts and feedback into client references, with every statement traced to its source.">
+<link rel="canonical" href="https://www.linguatechnica.es/tabellio">
+<link rel="alternate" hreflang="en" href="https://www.linguatechnica.es/tabellio">
+<link rel="alternate" hreflang="es" href="https://www.linguatechnica.es/es/tabellio">
+<link rel="alternate" hreflang="x-default" href="https://www.linguatechnica.es/tabellio">
+<meta property="og:title" content="Tabellio: Client References from Project Documents: Lingua Technica portfolio">
+<meta property="og:description" content="Tabellio, a proprietary AI tool by Lingua Technica that turns proposals, RFPs, contracts and feedback into client references, with every statement traced to its source.">
+<meta property="og:url" content="https://www.linguatechnica.es/tabellio">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+.case{max-width:860px}
+.case h2{font:700 24px/1.25 var(--sans);font-stretch:108%;margin:44px 0 12px}
+.case .steps{padding-left:1.4em}
+.case .steps li{margin:0 0 10px}
+.case .steps b{font-family:var(--sans)}
+.case q{font-family:var(--sans);font-size:.92em}
+.case table.ux{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--sans);margin:8px 0}
+.case .ux th{text-align:left;font:500 14px/1.2 var(--sans);font-stretch:75%;color:var(--label);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.case .ux th:nth-child(1){width:22%}
+.case .ux th:nth-child(3){width:28%}
+.case .ux td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:16px;line-height:1.5}
+.case .ux td:first-child{font-weight:600}
+.case .ux td:last-child{color:var(--label)}
+.case .ux td.pend{font-style:italic}
+@media (max-width:640px){
+ .case .ux thead{display:none}
+ .case .ux tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+ .case .ux td{display:block;border:0;padding:3px 0}
+ .case .ux td::before{content:attr(data-l);display:block;font:500 12px/1.3 var(--sans);color:var(--label);font-style:normal}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="/"><span class="mono" aria-hidden="true">LT</span><span>Lingua Technica</span></a>
+ <nav class="nav" aria-label="Main"><a href="/#services">Services</a><a href="/portfolio" aria-current="page">Portfolio</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+ <nav class="lang" aria-label="Language / Idioma"><a href="/tabellio" lang="en" aria-label="English" aria-current="page">EN</a><a href="/es/tabellio" lang="es" hreflang="es" aria-label="Español">ES</a></nav>
+</header>
+<main id="main">
+<section class="phead">
+ <div class="wrap">
+  <p class="crumb"><a href="/portfolio">Portfolio</a></p>
+  <div class="tb small">
+   <h1 class="tb-title">Tabellio: Client References from Project Documents</h1>
+   <div class="tb-row">
+    <div class="f"><span class="k">Type</span><span class="v">Proprietary AI tool (case study)</span></div>
+    <div class="f"><span class="k">Year</span><span class="v">2026</span></div>
+    <div class="f"><span class="k">Format</span><span class="v">Workflow and worked example</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="flush">
+ <div class="wrap">
+  <div class="case"><p>Client references are the documents that sales teams reuse in bids: what the client needed, what was delivered, what changed and why the client chose the supplier. Writing one usually takes days, because the facts are scattered across a proposal, an RFP, a framework contract and a round of feedback emails. When a fact is missing, writers tend to fill the gap with something plausible, and the reference stops being reliable.</p><p>Tabellio is Lingua Technica's proprietary AI writing tool for this task, built on a limited version of Claude and restricted to it. It reads the project documents, drafts the reference in the company's own reference model and marks every gap as a question for the person who can answer it. I designed the reference model and the workflow, and I review every draft against its sources before it goes out. It is in production with a data and AI consultancy.</p><h2>How it works</h2><ol class="steps"><li><b>Inventory the sources.</b> Each file is classified by what it can support. A proposal shows what was offered; an RFP, what the client asked for; a contract, the legal customer, dates and publicity terms; feedback rounds, corrections and lessons; delivery material, what was actually delivered and measured.</li><li><b>Take evidence notes.</b> Every fact is noted with its file and page, slide or clause. Facts that come only from the proposal are marked as proposed. Only delivery material, the contract or the client&#x27;s own words make them delivered.</li><li><b>Set the publication status.</b> The contract decides whether the reference can be internal, shared with clients or published. With no clause on publicity, the status stays pending and a question goes to the account manager.</li><li><b>Draft in the reference model.</b> The reference is written section by section: business view, technological view, results and lessons learned.</li><li><b>Apply feedback rounds.</b> Only the changes reviewers ask for are made, and each one goes into a log. When reviewers disagree, or ask for a claim no document supports, the tool asks a person.</li><li><b>Check.</b> A script looks for text copied from other references, stock phrases, speculation and services from the wrong cloud platform. A checklist covers what a script cannot see.</li><li><b>Hand over.</b> The Word file comes with the open questions grouped by owner, the assumptions made and the sources used.</li></ol><h2>Rules that keep it honest</h2><p>Nothing is invented: what the documents do not say is written as <q>PENDING: question (owner)</q>, never guessed and never left blank. Results say what the documents show, with no estimates or "typical" figures. The reason the client chose the supplier comes from the award letter or the client's feedback; if it only appears in the supplier's own proposal, the reference says so. Each reference covers one project and reuses no text from another.</p><h2>Worked example</h2><p>The project below is invented, and so are its documents. The table shows extracts from the draft, with the source behind each statement.</p><table class="ux"><thead><tr><th scope="col">Section</th><th scope="col">Draft text</th><th scope="col">Source</th></tr></thead><tbody><tr><td data-l="Section">Customer</td><td data-l="Draft text">Rutalia Rail, a regional rail operator running 140 trains.</td><td data-l="Source">Framework contract, clause 1</td></tr><tr><td data-l="Section">Initial situation</td><td data-l="Draft text">Maintenance teams scheduled inspections by mileage. Sensor data sat in three systems that did not share train identifiers.</td><td data-l="Source">RFP, section 2.1</td></tr><tr><td data-l="Section">Goals</td><td data-l="Draft text">Predict bogie failures at least 72 hours ahead, so repairs fit planned depot slots.</td><td data-l="Source">RFP, section 2.3</td></tr><tr><td data-l="Section">Solution (delivered)</td><td data-l="Draft text">A data platform on AWS: sensor feeds land in Amazon S3, AWS Glue catalogues them and Amazon SageMaker trains the failure models.</td><td data-l="Source">Proposal, slides 8 to 11; closure report, page 4</td></tr><tr><td data-l="Section">Impact</td><td data-l="Draft text" class=pend>PENDING: Has Rutalia measured the change in unplanned train withdrawals since go-live? (Account manager)</td><td data-l="Source">No document gives a figure</td></tr><tr><td data-l="Section">Why the client chose us</td><td data-l="Draft text">In the proposal, the team offered a four-week pilot on one line before the full roll-out.</td><td data-l="Source">Proposal, slide 14 (no award letter available)</td></tr><tr><td data-l="Section">What went wrong</td><td data-l="Draft text">One system recorded sensor timestamps in local time and the others in UTC. Aligning them took two sprints.</td><td data-l="Source">Feedback round, email from the client&#x27;s data lead</td></tr><tr><td data-l="Section">Publication status</td><td data-l="Draft text">Pending confirmation. The contract has a confidentiality clause but says nothing about references.</td><td data-l="Source">Framework contract, clause 12.2</td></tr></tbody></table><p class="small"><i>Rutalia Rail and its documents are fictional.</i></p><h2>For other companies</h2><p>Tabellio can be set up with another company's reference model, template and review steps, and runs in the company's own Claude account. Write to <a href="mailto:info@linguatechnica.es">info@linguatechnica.es</a>.</p></div>
+  <nav class="pn" aria-label="More samples">
+   <p>Previous<br><a href="/apachas-ux-writing">A Pachas: UX Writing Case Study</a></p>
+   <p class="r">Next<br><a href="/postmortem-incident-123">Postmortem (incident #123)</a></p>
+  </nav>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap footgrid">
+  <p>Lingua Technica, Madrid</p>
+  <p><a href="mailto:info@linguatechnica.es">info@linguatechnica.es</a></p>
+  <p><a href="tel:+34630424875">+34 630 42 48 75</a></p>
+ </div>
+</footer>
+</body>
+</html>
