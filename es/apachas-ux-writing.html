@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apachas: caso de UX writing: Lingua Technica portfolio</title>
+<meta name="description" content="Caso de UX writing para Apachas, una app ficticia para repartir gastos: textos de interfaz antes y después y el motivo de cada cambio.">
+<link rel="canonical" href="https://www.linguatechnica.es/es/apachas-ux-writing">
+<link rel="alternate" hreflang="en" href="https://www.linguatechnica.es/apachas-ux-writing">
+<link rel="alternate" hreflang="es" href="https://www.linguatechnica.es/es/apachas-ux-writing">
+<link rel="alternate" hreflang="x-default" href="https://www.linguatechnica.es/apachas-ux-writing">
+<meta property="og:title" content="Apachas: caso de UX writing: Lingua Technica portfolio">
+<meta property="og:description" content="Caso de UX writing para Apachas, una app ficticia para repartir gastos: textos de interfaz antes y después y el motivo de cada cambio.">
+<meta property="og:url" content="https://www.linguatechnica.es/es/apachas-ux-writing">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+.case{max-width:860px}
+.case h2{font:700 24px/1.25 var(--sans);font-stretch:108%;margin:44px 0 12px}
+.case table.ux{width:100%;border-collapse:collapse;table-layout:fixed;font-family:var(--sans);margin:8px 0}
+.case .ux th{text-align:left;font:500 14px/1.2 var(--sans);font-stretch:75%;color:var(--label);padding:0 14px 10px 0;border-bottom:2px solid var(--ink)}
+.case .ux th:nth-child(1),.case .ux th:nth-child(2){width:30%}
+.case .ux td{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top;font-size:16px;line-height:1.5}
+.case .ux td:first-child{font-weight:600}
+@media (max-width:640px){
+ .case .ux thead{display:none}
+ .case .ux tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}
+ .case .ux td{display:block;border:0;padding:3px 0}
+ .case .ux td::before{content:attr(data-l);display:block;font:500 12px/1.3 var(--sans);color:var(--label)}
+}
+.case q{quotes:none;font-family:var(--sans);font-size:.92em}
+.case .ux td:first-child q{color:var(--label)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+ <a class="brand" href="/es/"><span class="mono" aria-hidden="true">LT</span><span>Lingua Technica</span></a>
+ <nav class="nav" aria-label="Principal"><a href="/es/#servicios">Servicios</a><a href="/es/portfolio" aria-current="page">Portfolio</a><a href="/es/#nosotros">Nosotros</a><a href="/es/#contacto">Contacto</a></nav>
+ <nav class="lang" aria-label="Language / Idioma"><a href="/apachas-ux-writing" lang="en" aria-label="English">EN</a><a href="/es/apachas-ux-writing" lang="es" hreflang="es" aria-label="Español" aria-current="page">ES</a></nav>
+</header>
+<main id="main">
+<section class="phead">
+ <div class="wrap">
+  <p class="crumb"><a href="/es/portfolio">Portfolio</a></p>
+  <div class="tb small">
+   <h1 class="tb-title">Apachas: caso de UX writing</h1>
+   <div class="tb-row">
+    <div class="f"><span class="k">Tipo</span><span class="v">Caso de UX writing (app ficticia)</span></div>
+    <div class="f"><span class="k">Año</span><span class="v">2026</span></div>
+    <div class="f"><span class="k">Formato</span><span class="v">Textos de interfaz, antes y después</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section class="flush">
+ <div class="wrap">
+  <div class="case"><p>Apachas es una app ficticia de Android para repartir gastos entre amigos y compañeros de piso. El nombre viene de <i>pagar a pachas</i>. Escribí sus textos de interfaz para mostrar cómo decido etiquetas y mensajes.</p><p>Cada tabla compara un texto de primer borrador con la versión que publicaría y explica el cambio. La interfaz está en inglés, como la app; las explicaciones, en español. Los borradores son el tipo de texto que aparece cuando etiqueta una interfaz quien la ha programado: términos de sistema, vocabulario mezclado e instrucciones que describen la base de datos.</p><h2>Voz y terminología</h2><p>Apachas suena como el amigo que lleva las cuentas del grupo sin dar la lata. Es cercana y se permite un chiste ligero donde no hay nada en juego, como una confirmación o una pantalla vacía. Los errores, los importes y los avisos van sin adornos: quien acaba de perder la pista de 80 € quiere una respuesta clara.</p><p>Un coste compartido es un <b>expense</b>. El dinero que pasa de una persona a otra es un <b>payment</b>. Saldar lo que debes es <b>settling up</b>. La parte de cada persona es su <b>share</b>. El borrador usaba "bill", "payment" y "split" para lo mismo; separarlos elimina la confusión más habitual en estas apps: ¿he apuntado un gasto o le he pagado a alguien?</p><table class="ux"><thead><tr><th scope="col">Término</th><th scope="col">Significa</th><th scope="col">En lugar de</th></tr></thead><tbody><tr><td data-l="Término">Expense</td><td data-l="Significa">Un gasto que comparte el grupo</td><td data-l="En lugar de">Bill, payment, transaction</td></tr><tr><td data-l="Término">Payment</td><td data-l="Significa">Dinero de un miembro a otro</td><td data-l="En lugar de">Expense, settlement</td></tr><tr><td data-l="Término">Settle up</td><td data-l="Significa">Pagar lo que debes y registrarlo</td><td data-l="En lugar de">Synchronize, close, pay off</td></tr><tr><td data-l="Término">Share</td><td data-l="Significa">La parte de cada persona en un gasto</td><td data-l="En lugar de">Weight, ratio, portion</td></tr></tbody></table><h2>Crear un grupo</h2><table class="ux"><thead><tr><th scope="col">Borrador</th><th scope="col">Publicado</th><th scope="col">Por qué</th></tr></thead><tbody><tr><td data-l="Borrador"><q>New Group</q></td><td data-l="Publicado"><q>Start a group</q></td><td data-l="Por qué">Un verbo dice qué va a pasar. &quot;New Group&quot; nombra un objeto de la base de datos.</td></tr><tr><td data-l="Borrador"><q>Enter participants names (including you)</q></td><td data-l="Publicado"><q>Who&#x27;s in? Add everyone who shares costs, including you.</q></td><td data-l="Por qué">Más corto, y el recordatorio de incluirte sale del paréntesis y entra en la frase.</td></tr><tr><td data-l="Borrador"><q>Currency system</q></td><td data-l="Publicado"><q>Currency</q></td><td data-l="Por qué">&quot;System&quot; no aporta nada. Un grupo elige una moneda.</td></tr><tr><td data-l="Borrador"><q>Save</q></td><td data-l="Publicado"><q>Create group</q></td><td data-l="Por qué">El botón repite la acción de la pantalla, así se entiende que es el último paso.</td></tr><tr><td data-l="Borrador"><q>You have been added to a new group. You can view it on your Android device.</q></td><td data-l="Publicado"><q>Ana added you to Flat 3B on Apachas. See what&#x27;s been shared so far.</q></td><td data-l="Por qué">Dice quién lo hizo y qué grupo es. Todo el que lo recibe ya tiene un dispositivo.</td></tr></tbody></table><h2>Añadir un gasto</h2><table class="ux"><thead><tr><th scope="col">Borrador</th><th scope="col">Publicado</th><th scope="col">Por qué</th></tr></thead><tbody><tr><td data-l="Borrador"><q>New Payment</q></td><td data-l="Publicado"><q>Add expense</q></td><td data-l="Por qué">Se está apuntando un gasto. Usar &quot;payment&quot; aquí chocaría después con saldar cuentas.</td></tr><tr><td data-l="Borrador"><q>Select the individual who paid the bill</q></td><td data-l="Publicado"><q>Paid by</q></td><td data-l="Por qué">Funciona como etiqueta corta de formulario. El propio campo muestra la elección.</td></tr><tr><td data-l="Borrador"><q>Select all the members who were parts of the bill</q></td><td data-l="Publicado"><q>Split between</q></td><td data-l="Por qué">Nombra el resultado que le importa a la persona.</td></tr><tr><td data-l="Borrador"><q>Description</q></td><td data-l="Publicado"><q>What was it?</q></td><td data-l="Por qué">Una pregunta obtiene mejores respuestas. El texto de ejemplo marca el nivel de detalle: &quot;Dinner at Casa Lucio&quot;.</td></tr><tr><td data-l="Borrador"><q>Snapshot</q></td><td data-l="Publicado"><q>Add a photo of the receipt</q></td><td data-l="Por qué">Dice qué fotografiar y para qué.</td></tr><tr><td data-l="Borrador"><q>Add payment, then synchronize the bill</q></td><td data-l="Publicado"><q>Add expense</q></td><td data-l="Por qué">La sincronización es automática. El botón se llama igual que la pantalla.</td></tr><tr><td data-l="Borrador"><q>Payment added successfully</q></td><td data-l="Publicado"><q>Added. Now it&#x27;s everyone&#x27;s problem.</q></td><td data-l="Por qué">Una confirmación es un sitio seguro para el chiste. &quot;Successfully&quot; se sobreentiende.</td></tr></tbody></table><h2>Repartir de forma desigual</h2><table class="ux"><thead><tr><th scope="col">Borrador</th><th scope="col">Publicado</th><th scope="col">Por qué</th></tr></thead><tbody><tr><td data-l="Borrador"><q>Uneven Split</q></td><td data-l="Publicado"><q>Split unevenly</q></td><td data-l="Por qué">Hace pareja con &quot;Split equally&quot;, la opción por defecto. Dos opciones que se leen como pareja son más fáciles de elegir.</td></tr><tr><td data-l="Borrador"><q>Increase the payment weight of the person</q></td><td data-l="Publicado"><q>Give someone more shares, or fewer. Bringing a guest? Give yourself 2.</q></td><td data-l="Por qué">&quot;Payment weight&quot; es un concepto interno. El ejemplo muestra el motivo más habitual para usar la opción.</td></tr><tr><td data-l="Borrador"><q>Splitting ratio: 2:1:1</q></td><td data-l="Publicado"><q>Ana €30.00, Luis €15.00, Marta €15.00</q></td><td data-l="Por qué">La gente comprueba importes. Mostrar la cifra de cada persona les ahorra las cuentas.</td></tr></tbody></table><h2>Notificaciones y actividad</h2><table class="ux"><thead><tr><th scope="col">Borrador</th><th scope="col">Publicado</th><th scope="col">Por qué</th></tr></thead><tbody><tr><td data-l="Borrador"><q>A new bill has been added</q></td><td data-l="Publicado"><q>Ana added Dinner at Casa Lucio (€45.00). Your share: €15.00.</q></td><td data-l="Por qué">La notificación responde a la única pregunta del lector: ¿cuánto debo?</td></tr><tr><td data-l="Borrador"><q>Payment logs</q></td><td data-l="Publicado"><q>Activity</q></td><td data-l="Por qué">Corto, y reúne gastos, cambios y pagos en un solo sitio.</td></tr><tr><td data-l="Borrador"><q>You can edit and correct the bill if you think your friends made an error</q></td><td data-l="Publicado"><q>Anyone in the group can edit this expense. Changes show up in Activity.</q></td><td data-l="Por qué">Enuncia la regla y dónde comprobarla, sin insinuar que los amigos se equivocan.</td></tr></tbody></table><h2>Saldar cuentas</h2><table class="ux"><thead><tr><th scope="col">Borrador</th><th scope="col">Publicado</th><th scope="col">Por qué</th></tr></thead><tbody><tr><td data-l="Borrador"><q>Payments</q></td><td data-l="Publicado"><q>Settle up</q></td><td data-l="Por qué">La acción por la que la gente entra en la pantalla.</td></tr><tr><td data-l="Borrador"><q>Pay directly using your PayPal account or any other method like Cash, Bank Transfer</q></td><td data-l="Publicado"><q>Pay with PayPal / Record a cash or bank payment</q></td><td data-l="Por qué">Dos botones para dos acciones. El segundo deja claro que Apachas solo registra el dinero que se movió fuera de la app.</td></tr><tr><td data-l="Borrador"><q>This app is for reference use only and should not be trusted for sensitive bill settlement as there is no security feature</q></td><td data-l="Publicado"><q>Apachas keeps track of who owes what. Any member can change an expense, so check Activity before you pay.</q></td><td data-l="Por qué">Dice qué hace la app y cómo trabajar dentro de sus límites.</td></tr></tbody></table><h2>Errores y pantallas vacías</h2><table class="ux"><thead><tr><th scope="col">Borrador</th><th scope="col">Publicado</th><th scope="col">Por qué</th></tr></thead><tbody><tr><td data-l="Borrador"><q>Invalid amount</q></td><td data-l="Publicado"><q>Enter an amount greater than 0.</q></td><td data-l="Por qué">Dice cómo arreglarlo. Sin chistes en un error.</td></tr><tr><td data-l="Borrador"><q>Payer field is required</q></td><td data-l="Publicado"><q>Choose who paid.</q></td><td data-l="Por qué">Verbo claro, sin vocabulario de sistema.</td></tr><tr><td data-l="Borrador"><q>No data</q></td><td data-l="Publicado"><q>No expenses yet. Add the first one and let the splitting begin.</q></td><td data-l="Por qué">Una pantalla vacía invita a actuar, así que termina con la acción.</td></tr><tr><td data-l="Borrador"><q>Sync failed. Error 503.</q></td><td data-l="Publicado"><q>Couldn&#x27;t update Flat 3B. Your changes are saved on this phone and will sync when you&#x27;re back online.</q></td><td data-l="Por qué">Dice qué ha pasado con el trabajo de la persona, que es lo que le preocupa. El código de error va al registro.</td></tr></tbody></table><h2>Reglas que he aplicado</h2><p>Todos los botones empiezan por un verbo y conservan el nombre durante todo el flujo: "Add expense" abre la pantalla y "Add expense" la confirma. Las etiquetas describen la tarea de la persona. Los importes muestran siempre la moneda y dos decimales. El humor solo aparece en confirmaciones y pantallas vacías. Cada aviso dice qué hacer a continuación.</p><p class="small"><i>Apachas es ficticia. Las pantallas, los nombres y los importes son ilustrativos.</i></p></div>
+  <nav class="pn" aria-label="Más muestras">
+   <p>Anterior<br><a href="/es/tokenised-bond-settlement-api">API de liquidación de bonos tokenizados</a></p>
+   <p class="r">Siguiente<br><a href="/es/postmortem-incident-123">Postmortem (incidente n.º 123)</a></p>
+  </nav>
+ </div>
+</section>
+</main>
+<footer class="foot">
+ <div class="wrap footgrid">
+  <p>Lingua Technica, Madrid</p>
+  <p><a href="mailto:info@linguatechnica.es">info@linguatechnica.es</a></p>
+  <p><a href="tel:+34630424875">+34 630 42 48 75</a></p>
+ </div>
+</footer>
+</body>
+</html>
